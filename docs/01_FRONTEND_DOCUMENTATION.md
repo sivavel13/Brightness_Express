@@ -8,12 +8,12 @@ storefront-homepage/
 ├── Product Details/                  # Source product specification documents (PDF & DOCX)
 ├── Product Images/                   # Source product photography PNGs & PDF
 ├── docs/
+│   ├── FRONTEND_REQUIREMENTS.md      # Runtime & npm dependency summary
 │   └── PROJECT_DOCUMENTATION.md      # Storefront reference doc
 ├── index.html                        # HTML shell mounting #root and /src/main.jsx
 ├── package.json                      # Dependencies & npm scripts (dev, build, build:preview, preview)
 ├── package-lock.json                 # Locked npm dependency tree
 ├── README.md                         # Storefront overview & setup guide
-├── requirements.txt                  # Runtime & npm version summary
 ├── vite.config.js                    # Vite config, /api & /static proxy, theme-breakpoints PostCSS plugin
 └── src/
     ├── App.jsx                       # Root layout shell & React Router <Routes>
