@@ -23,7 +23,6 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     seed_if_empty()
     yield
 
-
 app = FastAPI(
     title="Brightness Express Storefront API",
     version="1.0.0",
