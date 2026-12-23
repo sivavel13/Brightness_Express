@@ -1,0 +1,32 @@
+# Storefront Homepage (Brightness Express) - Project Requirements
+#
+# Note: This is a Node.js + React + Vite frontend project.
+# Dependencies are managed through package.json and package-lock.json
+# (install using `npm install`, not `pip`).
+
+[Runtime Requirements]
+node>=20.19.0 (or >=22.12.0; verified with Node.js v22.14.0)
+npm>=10.0.0 (verified with npm 11.1.0)
+
+[Production Dependencies]
+lucide-react==1.93.0          # package.json: ^1.93.0
+react==19.3.1                 # package.json: ^19.3.1
+react-dom==19.3.1             # package.json: ^19.3.1
+react-router-dom==7.18.8      # package.json: ^7.18.8
+
+[Development Dependencies]
+@vitejs/plugin-react==6.3.1   # package.json: ^6.3.1
+vite==8.4.4                   # package.json: ^8.4.4
+vite-plugin-singlefile==2.3.4 # package.json: ^2.3.4
+
+[Setup & Run Commands]
+# Install dependencies:
+#   npm install
+# Start local development server:
+#   npm run dev
+# Build production bundle (dist/):
+#   npm run build
+# Build single-file HTML preview (dist-preview/):
+#   npm run build:preview
+# Preview production build:
+#   npm run preview

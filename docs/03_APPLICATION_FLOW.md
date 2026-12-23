@@ -1,0 +1,15 @@
+# 3. Complete Application Flow
+
+This document traces the end-to-end runtime flows across the frontend (`storefront-homepage`) and backend (`backend`), explicitly noting where flows are client-side/static rather than server-backed in the current build.
+
+| Flow Area | Current Status & Step-by-Step Behaviour |
+|---|---|
+| **User Registration & Login** | **Frontend demo only:** No registration screen or backend auth endpoint exists. `LoginForm` validates email syntax via `isEmail()`, saves `{ email }` to `localStorage` (`demoUser`), unlocks the `localStorage` wishlist, and adds any `pending.current` product ID that triggered the modal. |
+| **Admin Product Creation** | **Not implemented as HTTP UI/API:** Products are defined in `backend/app/seed.py` and `All_Products_Ecommerce_Price_List.xlsx` and synced into SQLite at server startup via `lifespan()` → `seed_if_empty()` → `sync_catalogue()`. |
+| **Product Image Upload** | **Not implemented as HTTP upload:** Product and banner PNGs are placed on disk inside `backend/static/images/products/` and `backend/static/images/banners/`, referenced by `/static/images/...` URLs stored in SQLite. |
+| **Product Category Assignment** | Each product in `seed.py` sets `category_id` referencing `categories.id`. When `All_Products_Ecommerce_Price_List.xlsx` is present, `excel_loader.map_category_id()` maps the Excel `Category` string (`Home & ...`, `Baby & ...`, `Health...`, `Beauty...`, `Food...`) to `home-kitchen`, `baby-kids`, `health-care`, `beauty`, or `food`. |
+| **Product Listing on Frontend** | `HomePage` / `Listing` calls `useData(api.getProducts)` → `api.js` caches and fetches `/api/products` → Vite proxy forwards to FastAPI `:8000` → `catalog.get_products()` queries SQLite → returns JSON → `ProductGrid` / `ProductCard` renders cards and `/static/images/...` thumbnails. |
+| **Cart & Order Processing** | **Client-side cart only:** `store.add(product)` and `store.update(id, qty)` mutate `cart` in `StoreProvider` (`localStorage` key `'cart'`), clamp quantities `[1..99]` via `setQty()`, and compute subtotals in `CartLines` using `money()`. Order placement and checkout are not implemented (`CartPage` states `"Checkout is not part of this build."`). |
+| **Backend API Communication** | Browser sends requests to `/api/*` and `/static/*` on `:5173` → Vite dev/preview proxy forwards to `http://127.0.0.1:8000` (or directly to `VITE_API_BASE_URL` when hosted separately). |
+| **Database Insertion & Retrieval** | On FastAPI startup, `lifespan()` runs `init_db()` + `seed_if_empty()` (`sync_catalogue()` upserts 2 slides, 5 categories, 14 products). On `POST /api/newsletter/subscribe`, `subscribe_newsletter()` checks existence and inserts into `newsletter_subscribers`. `GET` routes read via `db_session()`. |
+| **File Storage & Retrieval** | Static images live in `backend/static/images/banners/` and `backend/static/images/products/`. FastAPI mounts `backend/static` at `/static`, so `<img src="/static/images/...">` loads through the Vite `/static` proxy (`:5173/static/...` → `:8000/static/...`). |

@@ -1,0 +1,90 @@
+@baseUrl = http://127.0.0.1:8000
+
+### 1. Health Check
+GET {{baseUrl}}/api/health
+
+### 2. Hero Slides
+GET {{baseUrl}}/api/slides
+
+### 3. Categories
+GET {{baseUrl}}/api/categories
+
+### 4. All Products
+GET {{baseUrl}}/api/products
+
+### 5. Filter Products by Category
+GET {{baseUrl}}/api/products?category=beauty
+
+### 6. Filter Featured Products
+GET {{baseUrl}}/api/products?featured=true
+
+### 7. Filter Active Offers
+GET {{baseUrl}}/api/products?offer=true
+
+### 8. Single Product by Product Code
+GET {{baseUrl}}/api/products/PROD-001
+
+### 9. Single Product by Slug ID
+GET {{baseUrl}}/api/products/elastoplast-water-resistant-plasters
+
+### 10. Static Banner Image
+HEAD {{baseUrl}}/static/images/banners/Brightness%20Express%20Everyday%20Essentials%20Banner.png
+
+### 11. Newsletter Subscribe (Valid)
+POST {{baseUrl}}/api/newsletter/subscribe
+Content-Type: application/json
+
+{
+  "email": "shopper@example.com"
+}
+
+### 12. Newsletter Subscribe (Simulated Error)
+POST {{baseUrl}}/api/newsletter/subscribe
+Content-Type: application/json
+
+{
+  "email": "user@fail.test"
+}
+
+### 13. Create Customer
+POST {{baseUrl}}/api/customers
+Content-Type: application/json
+
+{
+  "full_name": "Arun Kumar",
+  "mobile": "9876543210",
+  "email": "arun@example.com",
+  "address": "12 Gandhi Road, Chennai",
+  "pincode": "600001"
+}
+
+### 14. List Customers
+GET {{baseUrl}}/api/customers
+
+### 15. Get Customer by ID
+GET {{baseUrl}}/api/customers/1
+
+### 16. Create Order (Inline Customer)
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "customer": {
+    "full_name": "Priya S",
+    "mobile": "9876501234",
+    "email": "priya@example.com",
+    "address": "45 Anna Nagar, Chennai",
+    "pincode": "600040"
+  },
+  "items": [
+    { "product_id": "PROD-001", "quantity": 1 },
+    { "product_id": "pampers-fresh-clean-wipes", "quantity": 1 }
+  ],
+  "payment_method": "cash_on_delivery"
+}
+
+### 17. List Orders
+GET {{baseUrl}}/api/orders
+
+### 18. Get Order by Number or ID
+GET {{baseUrl}}/api/orders/1

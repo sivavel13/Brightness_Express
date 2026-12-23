@@ -1,3 +1,10 @@
-node_modules
-dist
-dist-preview
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+.pytest_cache/
+dist/
+dist-preview/
+*.zip
+homepage-preview.html
